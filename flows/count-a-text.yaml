@@ -1,0 +1,36 @@
+document:
+  dsl: '1.1.0'
+  namespace: smoke
+  name: count-a-text
+  version: '1.0.0'
+  title: Count a text
+evaluate:
+  language: cel
+input:
+  schema:
+    format: json
+    document:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string, description: the text to count}
+output:
+  schema:
+    format: json
+    document:
+      type: object
+      required: [words, lines]
+      properties:
+        words: {type: integer}
+        lines: {type: integer}
+  as:
+    words: ${ steps.count.outputs.words }
+    lines: ${ steps.count.outputs.lines }
+do:
+  - count:
+      call: agent-task:1@platform
+      with:
+        agent: word-counter
+        version: ^1.0.0
+        input:
+          text: ${ inputs.text }

@@ -2,7 +2,7 @@ document:
   dsl: '1.1.0'
   namespace: smoke
   name: leave-a-note
-  version: '1.0.0'
+  version: '1.0.1'
   title: Leave a note about a text, as a file
 evaluate:
   language: cel
@@ -30,7 +30,7 @@ do:
       call: agent-task:1@platform
       with:
         agent: note-writer
-        version: ^1.0.0
+        version: ^1.0.1
         input:
           title: ${ inputs.title }
           text: ${ inputs.text }

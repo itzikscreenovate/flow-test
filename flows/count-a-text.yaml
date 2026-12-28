@@ -2,8 +2,8 @@ document:
   dsl: '1.1.0'
   namespace: smoke
   name: count-a-text
-  version: '1.0.0'
-  title: Count a text
+  version: '1.1.0'
+  title: Count the words and lines of a text
 evaluate:
   language: cel
 input:

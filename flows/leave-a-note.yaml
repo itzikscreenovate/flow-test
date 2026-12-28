@@ -1,0 +1,36 @@
+document:
+  dsl: '1.1.0'
+  namespace: smoke
+  name: leave-a-note
+  version: '1.0.0'
+  title: Leave a note about a text, as a file
+evaluate:
+  language: cel
+input:
+  schema:
+    format: json
+    document:
+      type: object
+      required: [title, text]
+      properties:
+        title: {type: string, description: a title}
+        text: {type: string, description: a short text}
+output:
+  schema:
+    format: json
+    document:
+      type: object
+      required: [kind]
+      properties:
+        kind: {type: string}
+  as:
+    kind: ${ steps.note.outputs.kind }
+do:
+  - note:
+      call: agent-task:1@platform
+      with:
+        agent: note-writer
+        version: ^1.0.0
+        input:
+          title: ${ inputs.title }
+          text: ${ inputs.text }

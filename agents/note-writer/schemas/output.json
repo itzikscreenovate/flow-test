@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "component"],
+  "properties": {
+    "kind": {"type": "string", "enum": ["bug", "question", "story"], "description": "what kind of text it is"},
+    "component": {"type": "string", "description": "what it is about, or: not known"}
+  }
+}

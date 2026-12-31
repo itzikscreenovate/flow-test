@@ -1,0 +1,38 @@
+# A ticket is read by a small program, in one of the ways that go wrong. No model works in this flow.
+document:
+  dsl: '1.1.0'
+  namespace: smoke
+  name: ticket-gone-wrong
+  version: '1.0.0'
+  title: Read a ticket, in a way that goes wrong
+evaluate:
+  language: cel
+input:
+  schema:
+    format: json
+    document:
+      type: object
+      additionalProperties: false
+      required: [issue, way]
+      properties:
+        issue: {type: string, description: "the key of an issue, like HW-123"}
+        way: {type: string, enum: [good, another-tool, wrong-format]}
+output:
+  schema:
+    format: json
+    document:
+      type: object
+      required: [summary]
+      properties:
+        summary: {type: string}
+  as:
+    summary: ${ steps.read.outputs.summary }
+do:
+  - read:
+      call: agent-task:1@platform
+      with:
+        agent: ticket-reader
+        version: ^1.0.0
+        input:
+          issue: ${ inputs.issue }
+          way: ${ inputs.way }

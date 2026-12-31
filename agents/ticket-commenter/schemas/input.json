@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issue", "note"],
+  "properties": {
+    "issue": {"type": "string", "description": "the key of an issue, like HW-123"},
+    "note": {"type": "string", "description": "what to write on it"}
+  }
+}

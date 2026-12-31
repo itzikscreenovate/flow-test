@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["commented", "second_call"],
+  "properties": {
+    "commented": {"type": "boolean"},
+    "second_call": {"type": "string", "description": "what the tool gateway said to the same call a second time"}
+  }
+}

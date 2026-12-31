@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issue"],
+  "properties": {
+    "issue": {"type": "string", "description": "the key of an issue, like HW-123"},
+    "way": {"type": "string", "enum": ["good", "another-tool", "wrong-format"], "description": "what goes wrong, to be seen: it calls a tool that its version does not name, or leaves a result that does not fit"}
+  }
+}
